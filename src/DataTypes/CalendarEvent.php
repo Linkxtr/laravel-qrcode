@@ -9,8 +9,9 @@ use Carbon\Exceptions\InvalidFormatException;
 use DateTimeInterface;
 use Linkxtr\QrCode\Contracts\DataTypeInterface;
 use Linkxtr\QrCode\Exceptions\DataTypes\InvalidCalendarEventArgumentException;
+use Stringable;
 
-final readonly class CalendarEvent implements DataTypeInterface
+final readonly class CalendarEvent implements DataTypeInterface, Stringable
 {
     private Carbon $startParsed;
 

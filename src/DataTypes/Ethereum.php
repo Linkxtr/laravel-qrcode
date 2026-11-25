@@ -6,8 +6,9 @@ namespace Linkxtr\QrCode\DataTypes;
 
 use Linkxtr\QrCode\Contracts\DataTypeInterface;
 use Linkxtr\QrCode\Exceptions\DataTypes\InvalidEthereumArgumentException;
+use Stringable;
 
-final readonly class Ethereum implements DataTypeInterface
+final readonly class Ethereum implements DataTypeInterface, Stringable
 {
     private const PREFIX = 'ethereum:';
 

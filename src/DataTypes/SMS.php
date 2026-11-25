@@ -6,8 +6,9 @@ namespace Linkxtr\QrCode\DataTypes;
 
 use Linkxtr\QrCode\Contracts\DataTypeInterface;
 use Linkxtr\QrCode\DataTypes\Concerns\ValidatesPhoneNumbers;
+use Stringable;
 
-final readonly class SMS implements DataTypeInterface
+final readonly class SMS implements DataTypeInterface, Stringable
 {
     use ValidatesPhoneNumbers;
 

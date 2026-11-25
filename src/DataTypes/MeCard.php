@@ -6,8 +6,9 @@ namespace Linkxtr\QrCode\DataTypes;
 
 use Linkxtr\QrCode\Contracts\DataTypeInterface;
 use Linkxtr\QrCode\Exceptions\DataTypes\InvalidMeCardArgumentException;
+use Stringable;
 
-final readonly class MeCard implements DataTypeInterface
+final readonly class MeCard implements DataTypeInterface, Stringable
 {
     public function __construct(
         private string $name,

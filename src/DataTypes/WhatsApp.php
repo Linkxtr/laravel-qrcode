@@ -7,8 +7,9 @@ namespace Linkxtr\QrCode\DataTypes;
 use Linkxtr\QrCode\Contracts\DataTypeInterface;
 use Linkxtr\QrCode\DataTypes\Concerns\ValidatesPhoneNumbers;
 use Linkxtr\QrCode\Exceptions\DataTypes\InvalidWhatsAppArgumentException;
+use Stringable;
 
-final readonly class WhatsApp implements DataTypeInterface
+final readonly class WhatsApp implements DataTypeInterface, Stringable
 {
     use ValidatesPhoneNumbers;
 

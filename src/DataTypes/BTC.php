@@ -6,8 +6,9 @@ namespace Linkxtr\QrCode\DataTypes;
 
 use Linkxtr\QrCode\Contracts\DataTypeInterface;
 use Linkxtr\QrCode\Exceptions\DataTypes\InvalidBTCArgumentException;
+use Stringable;
 
-final readonly class BTC implements DataTypeInterface
+final readonly class BTC implements DataTypeInterface, Stringable
 {
     private const PREFIX = 'bitcoin:';
 

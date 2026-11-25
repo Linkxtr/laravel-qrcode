@@ -6,8 +6,9 @@ namespace Linkxtr\QrCode\DataTypes;
 
 use Linkxtr\QrCode\Contracts\DataTypeInterface;
 use Linkxtr\QrCode\Exceptions\DataTypes\InvalidTelegramArgumentException;
+use Stringable;
 
-final readonly class Telegram implements DataTypeInterface
+final readonly class Telegram implements DataTypeInterface, Stringable
 {
     private const PREFIX = 'https://t.me/';
 

@@ -6,8 +6,9 @@ namespace Linkxtr\QrCode\DataTypes;
 
 use Linkxtr\QrCode\Contracts\DataTypeInterface;
 use Linkxtr\QrCode\Exceptions\DataTypes\InvalidGeoArgumentException;
+use Stringable;
 
-final readonly class Geo implements DataTypeInterface
+final readonly class Geo implements DataTypeInterface, Stringable
 {
     private const PREFIX = 'geo:';
 

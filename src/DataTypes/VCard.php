@@ -6,8 +6,9 @@ namespace Linkxtr\QrCode\DataTypes;
 
 use Linkxtr\QrCode\Contracts\DataTypeInterface;
 use Linkxtr\QrCode\Exceptions\DataTypes\InvalidVCardArgumentException;
+use Stringable;
 
-final readonly class VCard implements DataTypeInterface
+final readonly class VCard implements DataTypeInterface, Stringable
 {
     public function __construct(
         private string $name,

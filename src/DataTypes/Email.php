@@ -6,8 +6,9 @@ namespace Linkxtr\QrCode\DataTypes;
 
 use Linkxtr\QrCode\Contracts\DataTypeInterface;
 use Linkxtr\QrCode\Exceptions\DataTypes\InvalidEmailArgumentException;
+use Stringable;
 
-final readonly class Email implements DataTypeInterface
+final readonly class Email implements DataTypeInterface, Stringable
 {
     private const PREFIX = 'mailto:';
 

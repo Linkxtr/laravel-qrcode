@@ -6,8 +6,9 @@ namespace Linkxtr\QrCode\DataTypes;
 
 use Linkxtr\QrCode\Contracts\DataTypeInterface;
 use Linkxtr\QrCode\Exceptions\DataTypes\InvalidWiFiArgumentException;
+use Stringable;
 
-final readonly class WiFi implements DataTypeInterface
+final readonly class WiFi implements DataTypeInterface, Stringable
 {
     private string $encryption;
 
