@@ -10,7 +10,7 @@ use Stringable;
 
 final readonly class BTC implements DataTypeInterface, Stringable
 {
-    private const PREFIX = 'bitcoin:';
+    private const string PREFIX = 'bitcoin:';
 
     private string $amount;
 

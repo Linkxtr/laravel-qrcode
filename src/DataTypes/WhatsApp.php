@@ -13,7 +13,7 @@ final readonly class WhatsApp implements DataTypeInterface, Stringable
 {
     use ValidatesPhoneNumbers;
 
-    private const PREFIX = 'https://wa.me/';
+    private const string PREFIX = 'https://wa.me/';
 
     private string $phoneNumber;
 

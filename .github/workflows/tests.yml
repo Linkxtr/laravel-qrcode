@@ -20,9 +20,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - php: '8.2'
-            laravel: '^12.0'
-            testbench: '^10.0'
           - php: '8.3'
             laravel: '^12.0'
             testbench: '^10.0'
@@ -95,8 +92,8 @@ jobs:
           path: build/logs/clover.xml
           if-no-files-found: ignore
 
-  lint:
-    name: Lint
+  pun:
+    name: Pun (Format, Lint, Analyse)
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout code
@@ -107,7 +104,7 @@ jobs:
       - name: Setup PHP
         uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962
         with:
-          php-version: '8.6'
+          php-version: '8.5'
           extensions: dom, curl, libxml, mbstring
           tools: composer:v2
 
@@ -125,42 +122,7 @@ jobs:
 
       - name: Install Dependencies
         run: |
-          composer install --prefer-dist --no-progress --no-interaction --ignore-platform-req=php
+          composer install --prefer-dist --no-progress --no-interaction
 
-      - name: Run Pint
-        run: composer test:lint
-
-  analyse:
-    name: Static Analysis
-    runs-on: ubuntu-24.04
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          persist-credentials: false
-
-      - name: Setup PHP
-        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962
-        with:
-          php-version: '8.6'
-          extensions: dom, curl, libxml, mbstring
-          tools: composer:v2
-
-      - name: Get Composer cache directory
-        id: composer-cache
-        run: echo "dir=$(composer config cache-files-dir)" >> $GITHUB_OUTPUT
-
-      - name: Cache composer dependencies
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
-        with:
-          path: ${{ steps.composer-cache.outputs.dir }}
-          key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock', '**/composer.json') }}
-          restore-keys: |
-            ${{ runner.os }}-composer-
-
-      - name: Install Dependencies
-        run: |
-          composer install --prefer-dist --no-progress --no-interaction --ignore-platform-req=php
-
-      - name: Run PHPStan
-        run: composer test:types
+      - name: Run Pun
+        run: ./vendor/bin/pun check

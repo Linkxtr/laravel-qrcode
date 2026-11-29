@@ -10,7 +10,7 @@ use Stringable;
 
 final readonly class Telegram implements DataTypeInterface, Stringable
 {
-    private const PREFIX = 'https://t.me/';
+    private const string PREFIX = 'https://t.me/';
 
     private string $username;
 

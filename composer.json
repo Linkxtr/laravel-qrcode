@@ -39,7 +39,7 @@
     "pestphp/pest-plugin-type-coverage": "^3.0 || ^4.0",
     "phpstan/phpstan": "^2.0",
     "rector/rector": "^1.0 || ^2.0",
-    "shipfastlabs/pun": "^0.4.3",
+    "shipfastlabs/pun": "^0.4.4",
     "spatie/invade": "^2.1"
   },
   "suggest": {

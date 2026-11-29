@@ -10,7 +10,7 @@ use Stringable;
 
 final readonly class Email implements DataTypeInterface, Stringable
 {
-    private const PREFIX = 'mailto:';
+    private const string PREFIX = 'mailto:';
 
     public function __construct(
         private string $address,

@@ -12,7 +12,7 @@ final readonly class SMS implements DataTypeInterface, Stringable
 {
     use ValidatesPhoneNumbers;
 
-    private const PREFIX = 'sms:';
+    private const string PREFIX = 'sms:';
 
     private string $phoneNumber;
 

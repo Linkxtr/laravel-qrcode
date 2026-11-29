@@ -10,7 +10,7 @@ use Stringable;
 
 final readonly class Geo implements DataTypeInterface, Stringable
 {
-    private const PREFIX = 'geo:';
+    private const string PREFIX = 'geo:';
 
     public function __construct(
         private float $latitude,

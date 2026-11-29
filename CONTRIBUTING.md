@@ -56,7 +56,7 @@ composer test-coverage
 ./vendor/bin/pest tests/QrCodeTest.php
 
 # Run with specific PHP version
-php8.2 ./vendor/bin/pest
+php8.3 ./vendor/bin/pest
 ```
 
 ## 💡 How to Contribute

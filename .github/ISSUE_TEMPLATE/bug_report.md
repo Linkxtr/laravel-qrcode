@@ -21,7 +21,7 @@ A clear and concise description of what you expected to happen.
 
 **Environment:**
 
-- PHP Version: [e.g. 8.2]
+- PHP Version: [e.g. 8.3]
 - Laravel Version: [e.g. 12.0]
 - Package Version: [e.g. 3.0.0]
 - Image Driver: [Imagick / GD / None]

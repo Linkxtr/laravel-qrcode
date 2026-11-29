@@ -12,9 +12,9 @@ use Linkxtr\QrCode\Support\Image;
 
 final class RasterMerger implements MergerInterface
 {
-    private const ORIGIN = 0;
+    private const int ORIGIN = 0;
 
-    private const WEBP_COMPRESSION = 90;
+    private const int WEBP_COMPRESSION = 90;
 
     private Format $format = Format::PNG;
 

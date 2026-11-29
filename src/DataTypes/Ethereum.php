@@ -10,7 +10,7 @@ use Stringable;
 
 final readonly class Ethereum implements DataTypeInterface, Stringable
 {
-    private const PREFIX = 'ethereum:';
+    private const string PREFIX = 'ethereum:';
 
     private string $amount;
 

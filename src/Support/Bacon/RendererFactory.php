@@ -20,7 +20,7 @@ final readonly class RendererFactory
      * The PNG compression level.
      * Only applicable to PNG format when using GDLibRenderer.
      */
-    private const PNG_COMPRESSION_LEVEL = 9;
+    private const int PNG_COMPRESSION_LEVEL = 9;
 
     public function __construct(private Config $config) {}
 

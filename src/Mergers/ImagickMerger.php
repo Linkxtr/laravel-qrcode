@@ -12,7 +12,7 @@ use Linkxtr\QrCode\Exceptions\ImageMergeException;
 
 final class ImagickMerger implements MergerInterface
 {
-    private const RESIZE_BLUR_FACTOR = 1;
+    private const int RESIZE_BLUR_FACTOR = 1;
 
     private Format $format = Format::PNG;
 

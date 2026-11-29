@@ -12,7 +12,7 @@ final readonly class PhoneNumber implements DataTypeInterface, Stringable
 {
     use ValidatesPhoneNumbers;
 
-    private const PREFIX = 'tel:';
+    private const string PREFIX = 'tel:';
 
     private string $phoneNumber;
 
