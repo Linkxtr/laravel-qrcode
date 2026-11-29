@@ -58,26 +58,27 @@ jobs:
       - name: Install Ghostscript
         run: sudo apt-get update && sudo apt-get install -y ghostscript
 
-      - name: Get Composer cache directory
-        id: composer-cache
-        run: echo "dir=$(composer config cache-files-dir)" >> $GITHUB_OUTPUT
+      - name: Install Pun
+        run: |
+          curl -fsSL https://punphp.com/install | sh
+          echo "$HOME/.pun/bin" >> "$GITHUB_PATH"
 
-      - name: Cache composer dependencies
+      - name: Cache Pun store
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
         with:
-          path: ${{ steps.composer-cache.outputs.dir }}
-          key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock', '**/composer.json') }}
+          path: ~/.cache/pun
+          key: ${{ runner.os }}-pun-${{ hashFiles('**/composer.lock', '**/composer.json') }}
           restore-keys: |
-            ${{ runner.os }}-composer-
+            ${{ runner.os }}-pun-
 
       - name: Install Dependencies
         env:
-          COMPOSER_FLAGS: ${{ matrix.php == '8.6' && '--ignore-platform-req=php' || '' }}
+          PUN_FLAGS: ${{ matrix.php == '8.6' && '--ignore-platform-req=php' || '' }}
         run: |
-          composer remove --dev laravel/pao --no-update --no-interaction 2>/dev/null || true
-          composer require "laravel/framework:${{ matrix.laravel }}" --no-interaction --no-update
-          composer require --dev "orchestra/testbench:${{ matrix.testbench }}" --no-interaction --no-update
-          composer update --prefer-dist --no-progress --prefer-stable --no-interaction $COMPOSER_FLAGS
+          pun remove laravel/pao --no-update 2>/dev/null || true
+          pun require "laravel/framework:${{ matrix.laravel }}" --no-update
+          pun require --dev "orchestra/testbench:${{ matrix.testbench }}" --no-update
+          pun update --prefer-stable $PUN_FLAGS
 
       - name: Run Tests
         run: |
@@ -101,28 +102,21 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Setup PHP
-        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962
-        with:
-          php-version: '8.5'
-          extensions: dom, curl, libxml, mbstring
-          tools: composer:v2
+      - name: Install Pun
+        run: |
+          curl -fsSL https://punphp.com/install | sh
+          echo "$HOME/.pun/bin" >> "$GITHUB_PATH"
 
-      - name: Get Composer cache directory
-        id: composer-cache
-        run: echo "dir=$(composer config cache-files-dir)" >> $GITHUB_OUTPUT
-
-      - name: Cache composer dependencies
+      - name: Cache Pun store
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
         with:
-          path: ${{ steps.composer-cache.outputs.dir }}
-          key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock', '**/composer.json') }}
+          path: ~/.cache/pun
+          key: ${{ runner.os }}-pun-${{ hashFiles('**/composer.lock', '**/composer.json') }}
           restore-keys: |
-            ${{ runner.os }}-composer-
+            ${{ runner.os }}-pun-
 
       - name: Install Dependencies
-        run: |
-          composer install --prefer-dist --no-progress --no-interaction
+        run: pun install --no-plugins --no-scripts --ignore-platform-reqs
 
       - name: Run Pun
-        run: ./vendor/bin/pun check
+        run: pun check
