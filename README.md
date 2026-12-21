@@ -8,6 +8,7 @@
 [![Code Coverage](https://img.shields.io/badge/coverage-100%25-brightgreen?style=flat-square)](https://github.com/Linkxtr/laravel-qrcode)
 [![PHPStan Level Max](https://img.shields.io/badge/PHPStan-level%20max-blue?style=flat-square)](https://github.com/Linkxtr/laravel-qrcode)
 [![Scannability: Decode-Verified](https://img.shields.io/badge/Scannability-Decode--Verified-success?style=flat-square&logo=checkmarx&logoColor=white)](https://github.com/Linkxtr/laravel-qrcode)
+[![Plumb score](https://plumbphp.dev/badges/linkxtr/laravel-qrcode/composite.svg)](https://plumbphp.dev/packages/linkxtr/laravel-qrcode)
 [![License](https://img.shields.io/packagist/l/linkxtr/laravel-qrcode.svg?style=flat-square)](https://packagist.org/packages/linkxtr/laravel-qrcode)
 
 **`linkxtr/laravel-qrcode`** is the actively maintained, modern QR code generator engineered specifically for **Laravel 12 & 13** (and PHP 8.3–8.6). Built on the vector-native `bacon/bacon-qr-code` v3 engine, it pairs clean Laravel ergonomics with uncompromising engineering rigor—backed by an automated test suite that decodes and validates every generated QR code to prove real-world scannability.
