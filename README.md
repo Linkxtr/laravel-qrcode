@@ -4,7 +4,7 @@
 [![Total Downloads](https://img.shields.io/packagist/dt/linkxtr/laravel-qrcode.svg?style=flat-square)](https://packagist.org/packages/linkxtr/laravel-qrcode)
 [![PHP Version](https://img.shields.io/packagist/php-v/linkxtr/laravel-qrcode.svg?style=flat-square)](https://packagist.org/packages/linkxtr/laravel-qrcode)
 [![Laravel Version](https://img.shields.io/badge/Laravel-12%20%7C%2013-FF2D20?style=flat-square&logo=laravel)](https://packagist.org/packages/linkxtr/laravel-qrcode)
-[![Tests](https://img.shields.io/github/actions/workflow/status/Linkxtr/laravel-qrcode/tests.yml?branch=main&label=tests&style=flat-square)](https://github.com/Linkxtr/laravel-qrcode/actions/workflows/tests.yml)
+[![Tests](https://img.shields.io/github/actions/workflow/status/Linkxtr/laravel-qrcode/tests.yml?branch=3.x&label=tests&style=flat-square)](https://github.com/Linkxtr/laravel-qrcode/actions/workflows/tests.yml)
 [![Code Coverage](https://img.shields.io/badge/coverage-100%25-brightgreen?style=flat-square)](https://github.com/Linkxtr/laravel-qrcode)
 [![PHPStan Level Max](https://img.shields.io/badge/PHPStan-level%20max-blue?style=flat-square)](https://github.com/Linkxtr/laravel-qrcode)
 [![Scannability: Decode-Verified](https://img.shields.io/badge/Scannability-Decode--Verified-success?style=flat-square&logo=checkmarx&logoColor=white)](https://github.com/Linkxtr/laravel-qrcode)

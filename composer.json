@@ -70,9 +70,6 @@
     "sort-packages": true
   },
   "extra": {
-    "branch-alias": {
-      "dev-main": "3.x-dev"
-    },
     "laravel": {
       "aliases": {
         "QrCode": "Linkxtr\\QrCode\\Facades\\QrCode"
