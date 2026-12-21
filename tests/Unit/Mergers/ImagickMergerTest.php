@@ -215,8 +215,52 @@ test('it strictly applies a blur factor of exactly 1 during resize', function ()
     $expectedMerge->readImageBlob($complexImage);
     $expectedMerge->resizeImage(10, 10, Imagick::FILTER_LANCZOS, 1.0);
 
+    $expectedSource->transformImageColorspace(Imagick::COLORSPACE_SRGB);
+    $expectedSource->setImageType(Imagick::IMGTYPE_TRUECOLORMATTE);
+
+    $expectedMerge->transformImageColorspace(Imagick::COLORSPACE_SRGB);
+
     $expectedSource->compositeImage($expectedMerge, Imagick::COMPOSITE_DEFAULT, 5, 5);
-    $expectedSource->setImageFormat('png');
+    $expectedSource->setImageFormat('png32');
 
     expect($resultBlob)->toBe($expectedSource->getImageBlob());
+});
+
+test('it preserves vivid RGB colors when merging a colored logo into a grayscale PNG', function (): void {
+    $source = new Imagick;
+    $source->newImage(100, 100, new ImagickPixel('white'));
+
+    $draw = new ImagickDraw;
+    $draw->setFillColor(new ImagickPixel('black'));
+    $draw->rectangle(0, 0, 20, 20);
+
+    $source->drawImage($draw);
+    $source->transformImageColorspace(Imagick::COLORSPACE_GRAY);
+    $source->setImageType(Imagick::IMGTYPE_GRAYSCALE);
+    $source->setImageFormat('png');
+
+    $sourceBlob = $source->getImageBlob();
+
+    $logo = new Imagick;
+    $logo->newImage(40, 40, new ImagickPixel('rgb(255, 0, 0)'));
+    $logo->transformImageColorspace(Imagick::COLORSPACE_SRGB);
+    $logo->setImageType(Imagick::IMGTYPE_TRUECOLOR);
+    $logo->setImageFormat('png32');
+
+    $logoBlob = $logo->getImageBlob();
+
+    $result = (new ImagickMerger($sourceBlob, $logoBlob, 0.4))
+        ->setFormat(Format::PNG)
+        ->merge();
+
+    $resultImage = new Imagick;
+    $resultImage->readImageBlob($result);
+
+    expect($resultImage->getImageColorspace())->not->toBe(Imagick::COLORSPACE_GRAY);
+
+    $pixel = $resultImage->getImagePixelColor(50, 50);
+
+    expect($pixel->getColorValue(Imagick::COLOR_RED))->toBeGreaterThan(0.7)
+        ->and($pixel->getColorValue(Imagick::COLOR_GREEN))->toBeLessThan(0.2)
+        ->and($pixel->getColorValue(Imagick::COLOR_BLUE))->toBeLessThan(0.2);
 });

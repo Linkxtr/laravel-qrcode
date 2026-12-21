@@ -67,6 +67,14 @@ final class RasterMerger implements MergerInterface
 
         $gdImage = $this->sourceImage->getImageResource();
 
+        // Convert palette/grayscale PNG QR codes to truecolor before compositing colored logos.
+        if (! imageistruecolor($gdImage)) {
+            imagepalettetotruecolor($gdImage);
+        }
+
+        imagealphablending($gdImage, true);
+        imagesavealpha($gdImage, true);
+
         imagecopyresampled(
             $gdImage,
             $this->mergeImage->getImageResource(),
