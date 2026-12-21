@@ -340,3 +340,36 @@ test('it strictly enables alpha blending to composite transparent logos and save
     expect($color['alpha'])->toBe(0)
         ->and($color['red'])->toBe(255);
 });
+
+test('it preserves vivid RGB colors when merging a colored logo into a palette/grayscale PNG', function (): void {
+    $source = imagecreate(100, 100);
+    $white = imagecolorallocate($source, 255, 255, 255);
+    $black = imagecolorallocate($source, 0, 0, 0);
+    imagefilledrectangle($source, 0, 0, 99, 99, $white);
+    imagefilledrectangle($source, 0, 0, 20, 20, $black);
+    ob_start();
+    imagepng($source);
+    $sourcePng = (string) ob_get_clean();
+
+    $logo = imagecreatetruecolor(40, 40);
+    $red = imagecolorallocate($logo, 255, 0, 0);
+    imagefilledrectangle($logo, 0, 0, 39, 39, $red);
+    ob_start();
+    imagepng($logo);
+    $logoPng = (string) ob_get_clean();
+
+    $result = (new RasterMerger($sourcePng, $logoPng, 0.4))
+        ->setFormat(Format::PNG)
+        ->merge();
+
+    $resultImage = imagecreatefromstring($result);
+
+    expect($resultImage)->not->toBeFalse()
+        ->and(imageistruecolor($resultImage))->toBeTrue();
+
+    $centerColor = imagecolorsforindex($resultImage, imagecolorat($resultImage, 50, 50));
+
+    expect($centerColor['red'])->toBeGreaterThan(200)
+        ->and($centerColor['green'])->toBeLessThan(50)
+        ->and($centerColor['blue'])->toBeLessThan(50);
+});
