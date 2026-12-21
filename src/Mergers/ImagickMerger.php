@@ -70,9 +70,15 @@ final class ImagickMerger implements MergerInterface
                 self::RESIZE_BLUR_FACTOR
             );
 
+            $source->transformImageColorspace(Imagick::COLORSPACE_SRGB);
+            // IMGTYPE_TRUECOLORMATTE === IMGTYPE_TRUECOLORALPHA (7), supported across IM6/IM7 and type stubs.
+            $source->setImageType(Imagick::IMGTYPE_TRUECOLORMATTE);
+            $merge->transformImageColorspace(Imagick::COLORSPACE_SRGB);
+
             $source->compositeImage($merge, Imagick::COMPOSITE_DEFAULT, $centerX, $centerY);
 
-            $source->setImageFormat($this->format->value);
+            // Force 32-bit RGBA for PNG so ImageMagick does not optimize back to grayscale or indexed output.
+            $source->setImageFormat($this->format === Format::PNG ? 'png32' : $this->format->value);
 
             return $source->getImageBlob();
         } catch (ImagickException $imagickException) {
