@@ -46,7 +46,7 @@ Every QR code below was generated directly by `linkxtr/laravel-qrcode`. The test
 | **Native Blade Component** | ✅ `<x-qr-code />` with accessible SVG | ❌ None | ❌ None |
 | **Artisan CLI Generator** | ✅ `php artisan qr:generate` | ❌ None | ❌ None |
 | **Laravel Cache Integration** | ✅ Built-in (`cache()`, TTL, stores) | ❌ None | ❌ None |
-| **Rich Data Types** | ✅ 12 built-in payloads | ⚠️ 6 basic payloads | ❌ None built-in |
+| **Rich Data Types** | ✅ 13 built-in payloads | ⚠️ 6 basic payloads | ❌ None built-in |
 | **Automated Scannability** | ✅ Every QR code decoded in CI | ❌ None | ❌ None |
 | **Quality & Coverage** | ✅ **100% Coverage & PHPStan Max** | ❌ No static analysis or test matrix | ⚠️ Variable |
 
@@ -151,6 +151,7 @@ QrCode::VCard(
 // Cryptocurrency payment
 QrCode::BTC('bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh', 0.005);
 QrCode::Ethereum('0x71C7656EC7ab88b098defB751B7401B5f6d8976F', 0.5);
+QrCode::Nano('nano_3t6k35gi95xu6tergt6p69ck76ogmitsa8mnijtpxm9fkcm736xtoncuohr3', '1000000000000000000000000000000'); // amount in raw (1 XNO)
 
 // Direct messaging & communication
 QrCode::Email('hello@example.com', 'Say Hi!');

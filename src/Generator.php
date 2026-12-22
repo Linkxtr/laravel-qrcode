@@ -29,6 +29,7 @@ use Stringable;
  * @method QrCodeResult Ethereum(string $address, float|string|null $amount = null)
  * @method QrCodeResult Geo(float $latitude, float $longitude, ?string $name = null)
  * @method QrCodeResult MeCard(string $name, ?string $phone = null, ?string $email = null, ?string $url = null, ?string $address = null, ?string $reading = null, ?string $nickname = null, ?string $phone2 = null, ?string $phone3 = null, ?string $videoPhone = null, ?string $note = null, ?string $birthday = null, ?string $postOfficeBox = null)
+ * @method QrCodeResult Nano(string $address, int|string|null $amount = null, ?string $label = null, ?string $message = null)
  * @method QrCodeResult PhoneNumber(string|int $phoneNumber)
  * @method QrCodeResult SMS(string|int $phoneNumber, ?string $message = null)
  * @method QrCodeResult Telegram(string $username)

@@ -52,6 +52,19 @@ it('can scan a generated QR code with email', function (bool $imagick, bool $gd)
     expect(read_qr_code((string) $qrCodeResult))->toBe('mailto:mail@example.tld?subject=Subject&body=Body');
 })->with('drivers');
 
+it('can scan a generated QR code with Nano payment request', function (bool $imagick, bool $gd): void {
+    Environment::mockExtension('imagick', $imagick);
+    Environment::mockExtension('gd', $gd);
+
+    $qrCodeResult = QrCode::format('png')->Nano(
+        'nano_3t6k35gi95xu6tergt6p69ck76ogmitsa8mnijtpxm9fkcm736xtoncuohr3',
+        '1000000000000000000000000000000',
+        label: 'Donation',
+    );
+
+    expect(read_qr_code((string) $qrCodeResult))->toBe('nano:nano_3t6k35gi95xu6tergt6p69ck76ogmitsa8mnijtpxm9fkcm736xtoncuohr3?amount=1000000000000000000000000000000&label=Donation');
+})->with('drivers');
+
 it('can scan a generated QR code with complex WiFi payload', function (bool $imagick, bool $gd): void {
     Environment::mockExtension('imagick', $imagick);
     Environment::mockExtension('gd', $gd);
