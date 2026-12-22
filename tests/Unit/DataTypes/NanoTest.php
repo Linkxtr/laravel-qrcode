@@ -71,6 +71,7 @@ test('it rejects amounts that are not whole numbers of raw', function (int|strin
     'empty string' => [''],
     'text' => ['ten'],
     'digits with text around them' => ['a10b'],
+    'trailing newline' => ["10\n"],
 ]);
 
 test('it rejects float amounts', function (): void {

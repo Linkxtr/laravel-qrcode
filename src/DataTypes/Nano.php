@@ -42,7 +42,7 @@ final readonly class Nano implements DataTypeInterface, Stringable
         }
 
         $amountStr = $amount === null ? '' : (string) $amount;
-        if ($amount !== null && preg_match('/^\d+$/', $amountStr) !== 1) {
+        if ($amount !== null && preg_match('/\A[0-9]+\z/', $amountStr) !== 1) {
             throw InvalidNanoArgumentException::invalidAmount($amountStr);
         }
 
