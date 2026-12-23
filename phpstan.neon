@@ -3,5 +3,5 @@ parameters:
   paths:
     - src
   phpVersion:
-    min: 80200
+    min: 80300
     max: 80600
